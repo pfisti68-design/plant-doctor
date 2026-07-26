@@ -1,0 +1,13 @@
+{
+  "name": "plant-doctor-vercel",
+  "version": "1.0.0",
+  "description": "Pflanzendoktor - AI-powered plant health analyzer",
+  "main": "api/analyze.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel deploy --prod"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}

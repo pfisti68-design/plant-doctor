@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pflanzendoktor - Pflanzengesundheit im besten Zustand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --secondary: #4a7c3c;
+            --accent: #98d8a8;
+            --cream: #f5f1e8;
+            --dark-text: #2d5016;
+            --light-text: #666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark-text);
+            background: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER / NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(74, 124, 60, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(74, 124, 60, 0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            background: linear-gradient(135deg, var(--cream) 0%, rgba(152, 216, 168, 0.1) 100%);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(74, 124, 60, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero-label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .hero h1 .highlight {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(74, 124, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        .device-mockup {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .device {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 40px 80px rgba(74, 124, 60, 0.15);
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8f3e8 100%);
+            position: relative;
+        }
+
+        .device::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(74, 124, 60, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .device-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .device-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .device-text {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding: 3rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: rgba(74, 124, 60, 0.05);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out backwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .feature-card:hover {
+            background: rgba(74, 124, 60, 0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74, 124, 60, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: linear-gradient(135deg, rgba(74, 124, 60, 0.05) 0%, rgba(152, 216, 168, 0.05) 100%);
+            margin: 6rem 0;
+            padding: 4rem 2rem;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 40px 80px rgba(74, 124, 60, 0.2);
+            object-fit: cover;
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(74, 124, 60, 0.15);
+            text-align: center;
+        }
+
+        .experience-badge .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .experience-badge .label {
+            font-size: 0.8rem;
+            color: var(--light-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .about-content {
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        .about-label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about p {
+            font-size: 1rem;
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-feature::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .about-feature span {
+            color: var(--light-text);
+        }
+
+        @media (max-width: 1024px) {
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== PROCESS SECTION ===== */
+        .process {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .process-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            padding: 2rem;
+            animation: slideUp 0.6s ease-out backwards;
+        }
+
+        .process-step:nth-child(1) { animation-delay: 0.1s; }
+        .process-step:nth-child(2) { animation-delay: 0.2s; }
+        .process-step:nth-child(3) { animation-delay: 0.3s; }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .process-step p {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 50%;
+            right: -2rem;
+            width: 2rem;
+            height: 2px;
+            background: var(--secondary);
+            opacity: 0.3;
+        }
+
+        .process-step:last-child .step-connector {
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .process-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== FOOTER / CTA ===== */
+        .final-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 6rem;
+        }
+
+        .final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .btn-primary {
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .final-cta .btn-primary:hover {
+            background: var(--cream);
+        }
+
+        /* ===== GENERAL ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--light-text);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .process-title {
+                font-size: 1.8rem;
+            }
+
+            .final-cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">🌿 PFLANZENDOKTOR</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Leistungen</a></li>
+                <li><a href="#about">Über Mich</a></li>
+                <li><a href="#process">Blog</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+            <button class="cta-button" onclick="scrollToApp()">Jetzt Beratung buchen</button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-label">✨ Gesunde Pflanzen, glückliches Zuhause</div>
+            <h1>Pflanzenpflege vom Experten – <span class="highlight">Einfach & Persönlich.</span></h1>
+            <p>Ich helfe dir dabei, deine Pflanzen zu verstehen, Probleme zu erkennen und sie wieder zum Strahlen zu bringen. Für kräftige, gesunde Pflanzen in deinem Zuhause.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToApp()">🌱 Jetzt Analysieren →</button>
+                <button class="btn-secondary" onclick="scrollTo('about')">Mehr Erfahren</button>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="device-mockup">
+                <div class="device">
+                    <div class="device-content">
+                        <div class="device-icon">📱</div>
+                        <div class="device-text">Verfügbar auf allen Geräten</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <h2 class="section-title">Warum Pflanzendoktor?</h2>
+        <p class="section-subtitle">Alles was deine Pflanzen brauchen</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Individuelle Beratung</h3>
+                <p>Maßgeschneiderte Lösungen speziell für deine Pflanzen</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Krankheiten Erkennen</h3>
+                <p>Schnelle Diagnose und effektive Behandlung</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Wachstum Fördern</h3>
+                <p>Tipps & Tricks für gesunde und kräftige Pflanzen</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍃</div>
+                <h3>Nachhaltige Pflege</h3>
+                <p>Natürlich, umweltfreundlich und nachhaltig</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <div style="width: 100%; aspect-ratio: 3/4; background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                    👨‍🌾
+                </div>
+                <div class="experience-badge">
+                    <div class="number">5+</div>
+                    <div class="label">Jahre Erfahrung</div>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-label">Über Pflanzendoktor</div>
+                <h2>Deine Pflanzen in besten Händen.</h2>
+                <p>Ich bin dein persönlicher Pflanzencoach und helfe dir dabei, deine Pflanzen besser zu verstehen und optimal zu pflegen. Egal ob Zimmerpflanzen, Balkonpflanzen oder Kräuter – ich finde die passende Lösung für jedes Problem.</p>
+                <p>Mit professioneller KI-Analyse, Fachwissen & Leidenschaft für Pflanzen.</p>
+
+                <div class="about-features">
+                    <div class="about-feature">
+                        <span>Persönliche Betreuung & schnelle Hilfe</span>
+                    </div>
+                    <div class="about-feature">
+                        <span>Fachwissen & Leidenschaft für Pflanzen</span>
+                    </div>
+                    <div class="about-feature">
+                        <span>Nachhaltige & natürliche Methoden</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" style="margin-top: 2rem;" onclick="scrollToApp()">Mehr über mich →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="process" id="process">
+        <h2 class="section-title">So funktioniert's in 3 Schritten zu gesunden Pflanzen</h2>
+
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <div class="step-icon">💬</div>
+                <h3>Anfrage Stellen</h3>
+                <p>Beschreibe dein Problem einfach über das Kontaktformular oder per WhatsApp</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <div class="step-icon">🔬</div>
+                <h3>Analyse & Beratung</h3>
+                <p>Ich analysiere das Problem und erstelle dir eine individuelle Lösung</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <div class="step-icon">🌿</div>
+                <h3>Gesunde Pflanzen</h3>
+                <p>Mit den richtigen Maßnahmen werden deine Pflanzen wieder grün und kraftvoll</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta" id="contact">
+        <h2>Starte jetzt deine Pflanzenanalyse</h2>
+        <p>Lade ein Foto deiner Pflanze hoch und erhalte sofort eine detaillierte Analyse zum Gesundheitszustand, Tipps zur Pflanzenpflege und konkrete Empfehlungen.</p>
+        <button class="btn-primary" onclick="scrollToApp()">🌱 Zur App →</button>
+    </section>
+
+    <script>
+        function scrollToApp() {
+            // This will scroll to the app (on main page or redirect)
+            const appUrl = window.location.href.includes('index.html')
+                ? window.location.href.replace('index.html', 'plant-doctor.html')
+                : window.location.pathname + 'plant-doctor.html';
+            window.location.href = appUrl;
+        }
+
+        function scrollTo(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#contact' && href !== '#home') {
+                    e.preventDefault();
+                    const element = document.querySelector(href);
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Pflanzendoktor - Pflanzengesundheit analysieren</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8f3e8 100%);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            color: #2d5016;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f5f1e8;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4a7c3c;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2d5016;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .background-elements {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.05;
+        }
+
+        .blob1 {
+            width: 400px;
+            height: 400px;
+            background: #4a7c3c;
+            top: 0;
+            left: 25%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .blob2 {
+            width: 400px;
+            height: 400px;
+            background: #98d8a8;
+            bottom: 0;
+            right: 25%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-40px); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #4a7c3c;
+            font-weight: 500;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .upload-area {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px dashed #4a7c3c;
+            border-radius: 2rem;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        .upload-area:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: #2d5016;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(74, 124, 60, 0.1);
+        }
+
+        .upload-area.dragover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #2d5016;
+            transform: scale(1.02);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .upload-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .upload-text h2 {
+            font-size: 1.5rem;
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-text p {
+            color: #4a7c3c;
+            opacity: 0.8;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .loading-container.active {
+            display: flex;
+        }
+
+        .growing-plant {
+            font-size: 5rem;
+            animation: grow 1s ease-out forwards;
+        }
+
+        @keyframes grow {
+            from {
+                opacity: 0;
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+            to {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        .loading-text {
+            text-align: center;
+        }
+
+        .loading-text p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d5016;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(74, 124, 60, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a7c3c, #98d8a8);
+            animation: progress 2s ease-in-out infinite;
+        }
+
+        @keyframes progress {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .preview-image {
+            max-height: 300px;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(74, 124, 60, 0.2);
+            margin: 1rem 0;
+        }
+
+        .results-container {
+            display: none;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .results-container.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .results-container.active {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .upload-area {
+                padding: 2rem;
+            }
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(74, 124, 60, 0.1);
+            animation: slideUp 0.8s ease-out both;
+        }
+
+        .result-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .result-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .card-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #4a7c3c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .health-score-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .circular-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .circular-progress svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .score-value {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .score-value .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d5016;
+        }
+
+        .score-value .label {
+            font-size: 0.75rem;
+            color: #4a7c3c;
+            opacity: 0.8;
+        }
+
+        .health-info h3 {
+            font-size: 1.5rem;
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+        }
+
+        .health-info p {
+            color: #4a7c3c;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .plant-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: rgba(74, 124, 60, 0.05);
+            border-left: 3px solid #4a7c3c;
+            border-radius: 0.5rem;
+        }
+
+        .info-item-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4a7c3c;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item-value {
+            font-weight: 600;
+            color: #2d5016;
+        }
+
+        .recommendations {
+            grid-column: 1 / -1;
+        }
+
+        .recommendations h3 {
+            margin-bottom: 1rem;
+            color: #2d5016;
+        }
+
+        .recommendations ul {
+            list-style: none;
+        }
+
+        .recommendations li {
+            padding: 0.75rem 0 0.75rem 2rem;
+            color: #4a7c3c;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .recommendations li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #4a7c3c;
+            font-weight: bold;
+        }
+
+        .image-container {
+            grid-column: 1 / -1;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(74, 124, 60, 0.2);
+        }
+
+        .error-message {
+            display: none;
+            background: #ffebee;
+            color: #c62828;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .error-message.active {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .new-analysis-btn {
+            grid-column: 1 / -1;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #4a7c3c, #98d8a8);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .new-analysis-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(74, 124, 60, 0.3);
+        }
+
+        .new-analysis-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Pflanzendoktor</h1>
+            <p>Entdecke den Gesundheitszustand deiner Pflanze mit KI-Analyse</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+                <div class="upload-icon" id="uploadIcon">📸</div>
+                <div class="upload-text">
+                    <h2>Lade dein Pflanzenfoto hoch</h2>
+                    <p>Ziehe das Bild hier hin oder klicke zum Auswählen</p>
+                </div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div class="loading-container" id="loadingContainer">
+            <div class="growing-plant">🌱</div>
+            <div class="loading-text">
+                <p>Analysiere deine Pflanze...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+            <div class="result-card">
+                <div class="card-label">Gesundheitsstatus</div>
+                <div class="health-score-container">
+                    <div class="circular-progress">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#4a7c3c" stroke-width="3" opacity="0.2"/>
+                            <circle id="progressCircle" cx="50" cy="50" r="45" fill="none" stroke="#4a7c3c" stroke-width="3" stroke-dasharray="282.7" stroke-linecap="round" stroke-dashoffset="282.7"/>
+                        </svg>
+                        <div class="score-value">
+                            <div class="number" id="healthScore">75</div>
+                            <div class="label">%</div>
+                        </div>
+                    </div>
+                    <div class="health-info">
+                        <h3 id="healthStatus">Sehr Gut</h3>
+                        <p id="statusDescription">Deine Pflanze ist gesund und munter</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="card-label">Pflanzenzustand</div>
+                <div class="plant-info-grid" id="plantInfoGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="image-container">
+                <img id="resultImage" src="" alt="Analyzed plant">
+            </div>
+
+            <div class="result-card recommendations">
+                <div class="card-label">Empfehlungen</div>
+                <ul id="recommendationsList">
+                    <!-- Will be populated by JavaScript -->
+                </ul>
+            </div>
+
+            <button class="new-analysis-btn" onclick="newAnalysis()">← Neue Analyse</button>
+        </div>
+    </div>
+
+    <script>
+        // UPDATE THIS WITH YOUR VERCEL DEPLOYMENT URL
+        const API_URL = "https://your-vercel-deployment.vercel.app/api/analyze";
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const loadingContainer = document.getElementById('loadingContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const errorMessage = document.getElementById('errorMessage');
+        let selectedImage = null;
+
+        // File upload handlers
+        uploadArea.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFileSelect);
+        uploadArea.addEventListener('dragover', handleDragOver);
+        uploadArea.addEventListener('drop', handleDrop);
+        uploadArea.addEventListener('dragleave', handleDragLeave);
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.classList.remove('dragover');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        function processFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showError('Bitte wähle ein Bild aus');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                selectedImage = e.target.result;
+                uploadArea.style.display = 'none';
+                loadingContainer.classList.add('active');
+                analyzeImage(selectedImage);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function analyzeImage(imageData) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ image: imageData }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                const analysis = await response.json();
+                displayResults(analysis);
+            } catch (error) {
+                showError('Fehler bei der Analyse: ' + error.message);
+                newAnalysis();
+            }
+        }
+
+        function displayResults(data) {
+            loadingContainer.classList.remove('active');
+
+            // Update health score
+            document.getElementById('healthScore').textContent = data.health_score;
+            document.getElementById('healthStatus').textContent = data.health_status;
+            document.getElementById('statusDescription').textContent = data.status_description;
+
+            // Animate progress circle
+            const circle = document.getElementById('progressCircle');
+            const offset = 282.7 - (data.health_score * 2.827);
+            circle.style.strokeDashoffset = offset;
+
+            // Update plant info
+            const infoGrid = document.getElementById('plantInfoGrid');
+            infoGrid.innerHTML = '';
+            for (const [key, value] of Object.entries(data.plant_info)) {
+                const item = document.createElement('div');
+                item.className = 'info-item';
+                item.innerHTML = `
+                    <div class="info-item-label">${key}</div>
+                    <div class="info-item-value">${value}</div>
+                `;
+                infoGrid.appendChild(item);
+            }
+
+            // Update recommendations
+            const recList = document.getElementById('recommendationsList');
+            recList.innerHTML = '';
+            data.recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                recList.appendChild(li);
+            });
+
+            // Set image
+            document.getElementById('resultImage').src = selectedImage;
+
+            // Show results
+            resultsContainer.classList.add('active');
+            errorMessage.classList.remove('active');
+        }
+
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorMessage.classList.add('active');
+        }
+
+        function newAnalysis() {
+            selectedImage = null;
+            uploadArea.style.display = 'block';
+            loadingContainer.classList.remove('active');
+            resultsContainer.classList.remove('active');
+            fileInput.value = '';
+        }
+    </script>
+</body>
+</html>
